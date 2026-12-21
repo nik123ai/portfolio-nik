@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>Mono — Messenger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <header class="side-header">
+        <a class="brand" href="#" aria-label="Mono home"><span class="brand-mark">m</span><span>mono</span></a>
+        <button class="icon-button" id="newChatButton" title="Новый чат" aria-label="Новый чат">＋</button>
+      </header>
+
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Поиск" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </div>
+
+      <div class="section-label">СООБЩЕНИЯ <span id="chatCount">4</span></div>
+      <nav class="chat-list" id="chatList" aria-label="Список чатов"></nav>
+
+      <footer class="profile">
+        <div class="avatar avatar-me">А</div>
+        <div class="profile-info"><strong>Азам</strong><span>Мой профиль</span></div>
+        <button class="icon-button subtle" title="Настройки" aria-label="Настройки">···</button>
+      </footer>
+    </aside>
+
+    <section class="conversation">
+      <header class="chat-header">
+        <div class="chat-person">
+          <div class="avatar" id="headerAvatar">М</div>
+          <div><h1 id="headerName">Марат</h1><p id="headerStatus"><i class="online-dot"></i> в сети</p></div>
+        </div>
+        <button class="icon-button subtle" title="Информация о чате" aria-label="Информация о чате">ⓘ</button>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <form class="composer" id="messageForm">
+        <button type="button" class="attach-button" title="Прикрепить файл" aria-label="Прикрепить файл">＋</button>
+        <input id="messageInput" type="text" placeholder="Напишите сообщение..." autocomplete="off" maxlength="2000">
+        <button class="send-button" type="submit" aria-label="Отправить сообщение" title="Отправить">↑</button>
+      </form>
+      <div class="composer-hint">Enter — отправить</div>
+    </section>
+
+    <aside class="details" id="detailsPanel">
+      <div class="details-top"><span>ИНФОРМАЦИЯ</span><button class="icon-button subtle" id="closeDetails" aria-label="Закрыть">×</button></div>
+      <div class="details-person">
+        <div class="avatar avatar-large" id="detailsAvatar">М</div>
+        <h2 id="detailsName">Марат</h2>
+        <p id="detailsUsername">@marat</p>
+        <span class="status-pill"><i class="online-dot"></i> в сети</span>
+      </div>
+      <div class="details-divider"></div>
+      <div class="detail-row"><span>Тип чата</span><strong>Личный</strong></div>
+      <div class="detail-row"><span>Уведомления</span><strong>Включены</strong></div>
+      <p class="details-note">Здесь будет информация о собеседнике и общих файлах.</p>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

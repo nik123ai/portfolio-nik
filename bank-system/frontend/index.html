@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Bank System — учебная банковская система">
+  <title>Bank System — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Bank System home">
+        <span class="brand-mark">B</span><span>bank<span class="brand-light">system</span></span>
+      </a>
+      <div class="side-label">МЕНЮ</div>
+      <nav class="nav-list" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Обзор</button>
+        <button class="nav-item" data-view="activity"><span class="nav-icon">↔</span>Операции</button>
+        <button class="nav-item" data-view="account"><span class="nav-icon">▤</span>Мой счёт</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Bank System</strong><p>Учебный интерфейс банковской системы на Go.</p></div>
+        <div class="profile-mini"><div class="avatar" id="avatarInitial">U</div><div class="profile-copy"><strong id="profileName">Гость</strong><span>Пользователь</span></div><span class="profile-dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h1 id="pageTitle">Обзор</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="server-status" id="serverStatus">Проверка сервера</span><button class="icon-button" id="refreshBtn" title="Обновить данные">↻</button></div>
+      </header>
+
+      <section class="view active-view" id="view-overview">
+        <div class="welcome-row"><div><p class="muted">Рады видеть вас снова,</p><h2 id="welcomeName">Пользователь 👋</h2></div><div class="date-chip" id="todayDate"></div></div>
+        <div class="overview-grid">
+          <article class="balance-card">
+            <div class="balance-top"><span>ОБЩИЙ БАЛАНС СЧЁТА</span><span class="card-chip">● Основной счёт</span></div>
+            <div class="balance-amount" id="balanceValue">0 <small>TJS</small></div>
+            <div class="balance-footer"><span id="accountLabel">Счёт не выбран</span><button class="text-button" data-view="account">Детали счёта ↗</button></div>
+            <div class="card-orb orb-one"></div><div class="card-orb orb-two"></div>
+          </article>
+          <article class="quick-card"><div class="section-heading"><div><span class="muted">БЫСТРЫЕ ДЕЙСТВИЯ</span><h3>Операции со счётом</h3></div><span class="sparkle">✦</span></div>
+            <div class="quick-actions">
+              <button class="quick-action" data-operation="deposit"><span class="action-icon green">↓</span><span><strong>Пополнить</strong><small>Внести средства</small></span><b>↗</b></button>
+              <button class="quick-action" data-operation="withdraw"><span class="action-icon orange">↑</span><span><strong>Снять</strong><small>Вывести средства</small></span><b>↗</b></button>
+              <button class="quick-action" data-operation="transfer"><span class="action-icon purple">⇄</span><span><strong>Перевести</strong><small>На другой счёт</small></span><b>↗</b></button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-heading transactions-heading"><div><span class="muted">АКТИВНОСТЬ</span><h3>Последние операции</h3></div><button class="text-button" data-view="activity">Все операции →</button></div>
+        <div class="table-card"><div class="table-head"><span>ОПЕРАЦИЯ</span><span>ДАТА</span><span>ТИП</span><span class="align-right">СУММА</span></div><div id="recentTransactions" class="transaction-list"><div class="empty-state">Выберите счёт, чтобы увидеть операции.</div></div></div>
+        <div class="notice-line"><span>ⓘ</span> Это демонстрационная учебная система. Не используйте её для хранения или перевода реальных денег.</div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="page-intro"><div><span class="muted">ИСТОРИЯ СЧЁТА</span><h2>Все операции</h2><p>Пополнения, снятия и переводы по выбранному счёту.</p></div><button class="secondary-button" id="activityRefresh">↻ Обновить</button></div>
+        <div class="table-card"><div class="table-head"><span>ОПЕРАЦИЯ</span><span>ДАТА</span><span>ТИП</span><span class="align-right">СУММА</span></div><div id="allTransactions" class="transaction-list"><div class="empty-state">Операций пока нет.</div></div></div>
+      </section>
+
+      <section class="view" id="view-account">
+        <div class="page-intro"><div><span class="muted">УПРАВЛЕНИЕ</span><h2>Мой счёт</h2><p>Информация о пользователе и банковском счёте.</p></div></div>
+        <div class="account-layout">
+          <article class="panel account-panel"><div class="panel-icon">▤</div><span class="muted">ТЕКУЩИЙ БАЛАНС</span><div class="account-balance" id="accountBalance">0 TJS</div><div class="detail-row"><span>Номер счёта (ID)</span><strong id="detailAccountId">—</strong></div><div class="detail-row"><span>ID пользователя</span><strong id="detailUserId">—</strong></div><div class="detail-row"><span>Владелец</span><strong id="detailOwner">—</strong></div></article>
+          <article class="panel setup-panel"><span class="muted">НАЧАЛО РАБОТЫ</span><h3>Создать пользователя и счёт</h3><p>В текущем backend нет входа по паролю. Для демонстрации можно создать пользователя и привязанный к нему счёт.</p><form id="createUserForm"><label for="newUserName">Имя пользователя</label><input id="newUserName" name="name" placeholder="Например, Азам" maxlength="60" required><button class="primary-button" type="submit">＋ Создать пользователя и счёт</button></form><div class="form-hint">После создания ID пользователя и счёта сохранятся в этом браузере.</div></article>
+        </div>
+        <article class="panel switch-panel"><div><h3>Подключить существующий счёт</h3><p>Если счёт уже создан через API, введи его ID.</p></div><form id="connectAccountForm" class="inline-form"><input id="existingAccountId" type="number" min="1" placeholder="ID счёта" required><button class="secondary-button" type="submit">Подключить</button></form></article>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="operationModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button><div class="modal-symbol" id="modalSymbol">↓</div><span class="muted" id="modalEyebrow">НОВАЯ ОПЕРАЦИЯ</span><h2 id="modalTitle">Пополнение счёта</h2><p id="modalDescription">Укажи сумму операции.</p>
+      <form id="operationForm"><div id="recipientField" class="field hidden"><label for="recipientId">ID счёта получателя</label><input id="recipientId" type="number" min="1" placeholder="Например, 2"></div><div class="field"><label for="operationAmount">Сумма (целое число TJS)</label><div class="amount-input"><input id="operationAmount" type="number" min="1" step="1" placeholder="0" required><span>TJS</span></div></div><div class="modal-error" id="modalError"></div><button class="primary-button full-button" id="submitOperation" type="submit">Подтвердить операцию</button></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
